@@ -1,5 +1,7 @@
 # Snoot
 
+![Snoot](https://wiki.3deathsaves.com/snoot/banner.png)
+
 ![Snoot Hero](https://wiki.3deathsaves.com/snoot/hero.png)
 
 ![GitHub release](https://img.shields.io/github/v/release/Sayshal/snoot?style=for-the-badge)
