@@ -37,7 +37,7 @@
 - Overview dashboard with summary cards for orphaned settings, flags, and stale data
 - Modules are classified as Active, Inactive, Orphaned, or System (hover the badge for details)
 - Bulk cleanup buttons for orphaned data, inactive module data, and stale settings
-- Search bar on every tab to filter by module name or document
+- Search bar on every data tab to filter by name, key or value
 
 ## Installation
 
@@ -46,7 +46,7 @@ Install directly through Foundry's module manager or manually using this manifes
 
 ## Usage
 
-1. Go to **Module Settings > Snoot > Sniff Data**
+1. Go to **Game Settings > Snoot > Sniff Data**
 2. The overview tab shows a summary of all module data found in your world
 3. Use the **Settings**, **World Flags**, **Compendium Flags**, and **Users** tabs to drill into specific data
 4. Click the trash icon to remove individual items, or use the footer buttons for bulk cleanup
