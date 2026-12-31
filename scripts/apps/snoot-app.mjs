@@ -6,6 +6,7 @@
 
 import { TEMPLATES } from '../constants.mjs';
 import { DataSniffer } from '../sniffer.mjs';
+import { pluralKey } from '../utils.mjs';
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
@@ -178,13 +179,14 @@ export class SnootApp extends HandlebarsApplicationMixin(ApplicationV2) {
       };
     });
     settingsGroups.sort((a, b) => statusOrder[a.status] - statusOrder[b.status] || a.namespace.localeCompare(b.namespace));
+    const docCountLabel = (count) => _loc(pluralKey('SNOOT.Label.DocCount', count), { count });
     const worldFlagsGroups = Object.entries(report.flags).map(([scope, data]) => ({
       scope,
       status: data.status,
       statusLabel: _loc(`SNOOT.Status.${data.status}`),
       badgeClass: BADGE_CLASS[data.status],
       canClean: !['active', 'system'].includes(data.status),
-      count: data.documents.length
+      countLabel: docCountLabel(data.documents.length)
     }));
     const compendiumFlagsGroups = Object.entries(report.compendiumFlags).map(([scope, data]) => ({
       scope,
@@ -192,7 +194,7 @@ export class SnootApp extends HandlebarsApplicationMixin(ApplicationV2) {
       statusLabel: _loc(`SNOOT.Status.${data.status}`),
       badgeClass: BADGE_CLASS[data.status],
       canClean: !['active', 'system'].includes(data.status) && data.documents.some((d) => !d.unremovable),
-      count: data.documents.length
+      countLabel: docCountLabel(data.documents.length)
     }));
     const usersGroups = report.users.users.filter((branch) => branch.entries.length).map((branch) => ({ key: `user:${branch.id}`, label: branch.name, count: branch.entries.length, isClient: false }));
     if (report.users.clientSettings.length) usersGroups.push({ key: 'client', label: _loc('SNOOT.Users.ClientStorage'), count: report.users.clientSettings.length, isClient: true });
@@ -564,7 +566,7 @@ export class SnootApp extends HandlebarsApplicationMixin(ApplicationV2) {
     return DialogV2.confirm({
       classes: ['snoot'],
       window: { title: 'SNOOT.Confirm.IncludeUserData.Title' },
-      content: `<p>${_loc('SNOOT.Confirm.IncludeUserData.Content', { count })}</p>`,
+      content: `<p>${_loc(pluralKey('SNOOT.Confirm.IncludeUserData.Content', count), { count })}</p>`,
       yes: { label: 'SNOOT.Action.IncludeUserData' },
       no: { label: 'SNOOT.Action.SkipUserData', default: true }
     });
@@ -582,7 +584,7 @@ export class SnootApp extends HandlebarsApplicationMixin(ApplicationV2) {
     return DialogV2.confirm({
       classes: ['snoot'],
       window: { title: 'SNOOT.Confirm.IncludeActiveLeftovers.Title' },
-      content: `<p>${_loc('SNOOT.Confirm.IncludeActiveLeftovers.Content', { count })}</p>`,
+      content: `<p>${_loc(pluralKey('SNOOT.Confirm.IncludeActiveLeftovers.Content', count), { count })}</p>`,
       yes: { label: 'SNOOT.Action.IncludeActiveLeftovers' },
       no: { label: 'SNOOT.Action.SkipActiveLeftovers', default: true }
     });

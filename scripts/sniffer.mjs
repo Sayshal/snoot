@@ -5,6 +5,7 @@
  */
 
 import { MODULE, SETTINGS } from './constants.mjs';
+import { pluralKey } from './utils.mjs';
 
 /** Scans world data and cleans up orphaned module traces. */
 export class DataSniffer {
@@ -518,8 +519,8 @@ export class DataSniffer {
     const result = await DataSniffer.#writeBatched(DataSniffer.#settingItems(toDelete), tracker ?? DataSniffer.#tracker(bar, toDelete.length));
     if (silent) return result;
     ui.notifications.clear();
-    if (result.failed) ui.notifications.warn('SNOOT.Notify.DeletedSettingsPartial', { localize: true, format: { ...result, namespace }, duration: 5000 });
-    else ui.notifications.success('SNOOT.Notify.DeletedSettings', { localize: true, format: { count: result.count, namespace }, duration: 3000 });
+    if (result.failed) ui.notifications.warn(pluralKey('SNOOT.Notify.DeletedSettingsPartial', result.count), { localize: true, format: { ...result, namespace }, duration: 5000 });
+    else ui.notifications.success(pluralKey('SNOOT.Notify.DeletedSettings', result.count), { localize: true, format: { count: result.count, namespace }, duration: 3000 });
     return result;
   }
 
@@ -575,8 +576,8 @@ export class DataSniffer {
     const result = await DataSniffer.#writeBatched(DataSniffer.#flagItems(docs, scope), tracker);
     if (silent) return result;
     ui.notifications.clear();
-    if (result.failed) ui.notifications.warn('SNOOT.Notify.RemovedFlagsPartial', { localize: true, format: { scope, ...result }, duration: 5000 });
-    else ui.notifications.success('SNOOT.Notify.RemovedFlags', { localize: true, format: { scope, count: result.count }, duration: 3000 });
+    if (result.failed) ui.notifications.warn(pluralKey('SNOOT.Notify.RemovedFlagsPartial', result.count), { localize: true, format: { scope, ...result }, duration: 5000 });
+    else ui.notifications.success(pluralKey('SNOOT.Notify.RemovedFlags', result.count), { localize: true, format: { scope, count: result.count }, duration: 3000 });
     return result;
   }
 
@@ -658,8 +659,8 @@ export class DataSniffer {
     const result = { count, failed };
     if (silent) return result;
     ui.notifications.clear();
-    if (failed) ui.notifications.warn('SNOOT.Notify.RemovedCompendiumFlagsPartial', { localize: true, format: { scope, ...result }, duration: 5000 });
-    else ui.notifications.success('SNOOT.Notify.RemovedCompendiumFlags', { localize: true, format: { scope, count }, duration: 3000 });
+    if (failed) ui.notifications.warn(pluralKey('SNOOT.Notify.RemovedCompendiumFlagsPartial', count), { localize: true, format: { scope, ...result }, duration: 5000 });
+    else ui.notifications.success(pluralKey('SNOOT.Notify.RemovedCompendiumFlags', count), { localize: true, format: { scope, count }, duration: 3000 });
     return result;
   }
 
@@ -690,7 +691,7 @@ export class DataSniffer {
     }
     if (silent) return failed;
     ui.notifications.clear();
-    if (failed) ui.notifications.warn('SNOOT.Notify.CleanedModulePartial', { localize: true, format: { module: moduleId, failed }, duration: 5000 });
+    if (failed) ui.notifications.warn(pluralKey('SNOOT.Notify.CleanedModulePartial', failed), { localize: true, format: { module: moduleId, failed }, duration: 5000 });
     else ui.notifications.success('SNOOT.Notify.CleanedModule', { localize: true, format: { module: moduleId }, duration: 3000 });
     return failed;
   }
@@ -700,7 +701,7 @@ export class DataSniffer {
    * @param {object} report - The scan report.
    * @param {'orphaned'|'inactive'} status - Status to filter by.
    * @param {string} startMessageKey - Localization key for the initial progress message.
-   * @param {string} completeMessageKey - Localization key for the final success notification.
+   * @param {string} completeMessageKey - Localization key for the final success notification, without its plural suffix.
    * @param {boolean} includeUserData - Also delete user-scoped settings and User document flags.
    * @private
    */
@@ -722,8 +723,8 @@ export class DataSniffer {
     }
     bar.update({ pct: 1 });
     ui.notifications.clear();
-    if (failed) ui.notifications.warn('SNOOT.Notify.CleanedPartial', { localize: true, format: { count: namespaces.size, failed }, duration: 5000 });
-    else ui.notifications.success(completeMessageKey, { localize: true, format: { count: namespaces.size }, duration: 3000 });
+    if (failed) ui.notifications.warn(pluralKey('SNOOT.Notify.CleanedPartial', namespaces.size), { localize: true, format: { count: namespaces.size, failed }, duration: 5000 });
+    else ui.notifications.success(pluralKey(completeMessageKey, namespaces.size), { localize: true, format: { count: namespaces.size }, duration: 3000 });
   }
 
   /**
@@ -762,7 +763,7 @@ export class DataSniffer {
     const { count, failed } = await DataSniffer.#writeBatched(DataSniffer.#settingItems(toDelete), DataSniffer.#tracker(bar, toDelete.length));
     bar.update({ pct: 1 });
     ui.notifications.clear();
-    if (failed) ui.notifications.warn('SNOOT.Notify.DeletedStalePartial', { localize: true, format: { count, failed }, duration: 5000 });
-    else ui.notifications.success('SNOOT.Notify.DeletedStale', { localize: true, format: { count }, duration: 3000 });
+    if (failed) ui.notifications.warn(pluralKey('SNOOT.Notify.DeletedStalePartial', count), { localize: true, format: { count, failed }, duration: 5000 });
+    else ui.notifications.success(pluralKey('SNOOT.Notify.DeletedStale', count), { localize: true, format: { count }, duration: 3000 });
   }
 }
